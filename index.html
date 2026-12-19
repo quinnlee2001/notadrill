@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>본 훈련은 실제 상황입니다</title>
+<meta name="description" content="군대는 30일 뒤에 온다. 그때까진 동네 민방위대뿐. 안개 속 정체 모를 것과 '훈련'이라는 공문 사이에서 동네 어른들을 이끄는 재난 코미디.">
+<style>
+:root{--bg:#1d2126;--paper:#272c33;--ink:#ecebe5;--dim:#a3a8ae;--yel:#d9b24a;--lime:#a9cf72;--fog:#8fa3b3;--red:#c9483d;--line:#373d46}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) linear-gradient(180deg,#39414b 0,#1d2126 420px);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.75;word-break:keep-all}
+a{color:var(--yel)}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 80%,#4a5560 0,#15181c 70%);transition:opacity .9s}
+#gate.gone{opacity:0;pointer-events:none}
+.phone{width:min(330px,86vw);padding:1.1rem .9rem 1.3rem;background:#0f1114;border:2px solid #3a3f46;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.alert{background:#f3f2ee;color:#1d2126;border-radius:14px;padding:.9rem 1rem 1rem;text-align:left}
+.alert .from{display:flex;justify-content:space-between;font-size:.8rem;color:#6a6f76;border-bottom:1px solid #d6d6d1;padding-bottom:.35rem;margin-bottom:.55rem}
+.alert .from b{color:var(--red);font-weight:700}
+.alert p{margin:0;font-size:1rem;line-height:1.6}
+.drill{position:relative;display:inline-block}
+.drill::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.real{display:inline-block;width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:var(--red);font-family:"Nanum Pen Script","Gaegu",cursive,sans-serif;font-size:1.35rem;line-height:1;transition:width .7s .5s}
+.done .drill::after{transform:scaleX(1)}.done .real{width:4.6rem}
+#open{display:block;margin:1rem auto 0;min-height:44px;padding:0 2.2rem;border:1px solid var(--yel);border-radius:6px;background:transparent;color:var(--yel);font:inherit;font-size:1rem;cursor:pointer}
+#open:hover,#open:focus-visible{background:var(--yel);color:var(--bg)}
+header{position:relative;padding:3.8rem 1rem 2rem;text-align:center}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--yel);background:rgba(29,33,38,.6)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--bg);background:var(--yel)}
+.sign{display:inline-block;color:var(--bg);background:var(--yel);letter-spacing:.12em;font-size:.82rem;padding:.1rem .7rem;border-radius:3px}
+h1{font-size:clamp(1.8rem,6vw,3rem);margin:.6rem 0 .3rem;letter-spacing:.02em;line-height:1.3}
+h1 s{color:var(--dim);text-decoration-color:var(--red);text-decoration-thickness:3px}
+h1 em{font-style:normal;color:var(--red)}
+.tag{font-size:1.12rem}
+.nums{color:var(--dim);font-size:.9rem}
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .9rem;padding:.55rem .8rem;background:rgba(29,33,38,.94);border-top:3px solid var(--yel);border-bottom:1px solid var(--line);font-size:.95rem}
+nav a{text-decoration:none;color:var(--ink);padding:.25rem 0}
+nav a:hover{color:var(--yel)}
+.play{display:inline-flex;align-items:center;min-height:40px;padding:0 1rem;border:1px solid var(--yel);border-radius:6px;color:var(--bg);background:var(--yel);text-decoration:none}
+.play.off{background:transparent;color:var(--dim);border-color:var(--dim);cursor:default}
+main{max-width:920px;margin:0 auto;padding:0 1.1rem 3rem}
+section{padding:2.4rem 0 .6rem;border-bottom:1px solid var(--line)}
+h2{color:var(--yel);font-size:1.4rem;letter-spacing:.04em;margin:0 0 1rem}
+h2::before{content:"";display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px rgba(217,178,74,.25);vertical-align:-.05rem}
+h3{margin:1.4rem 0 .2rem}
+.sms{max-width:560px;margin:1.2rem 0;padding:.8rem 1rem;background:var(--paper);border-left:4px solid var(--red);font-size:.95rem}
+.sms b{color:var(--red)}
+.fdesc{color:var(--dim);margin:.1rem 0 .8rem;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.person{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--yel);padding:.8rem .9rem}
+.fac.gun .person{border-top-color:var(--lime)}.fac.press .person{border-top-color:#8ca0c8}.fac.leave .person{border-top-color:#8cc3e1}.fac.stay .person{border-top-color:#af825f}.fac.town .person{border-top-color:#78b48c}
+.pname{font-size:1.1rem;font-weight:700}.age{color:var(--dim);font-size:.85rem;margin-left:.45rem;font-weight:400}
+.roman{color:var(--dim);font-size:.72rem;letter-spacing:.14em}
+.role{font-size:.9rem;margin:.2rem 0}
+.q{margin:.4rem 0;color:#d8d6cf;font-size:.93rem}
+ul.places{padding-left:1.1rem}
+.form{background:#f3f2ee;color:#1d2126;padding:1rem 1.2rem;font-family:"D2Coding","Courier New",monospace;font-size:.92rem;white-space:pre-line;border-left:6px solid var(--yel);max-width:520px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{border-bottom:1px solid var(--line);padding:.45rem .4rem;vertical-align:top}
+th{color:var(--yel);text-align:left;white-space:nowrap}
+ul.ladder{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:1rem 0}
+ul.ladder li{display:flex;flex-direction:column;align-items:center;min-width:3.6rem;padding:.4rem .2rem;background:var(--paper);border:1px solid var(--line)}
+.em{font-size:1.5rem}.lb{font-size:.8rem;color:var(--dim)}
+.key{font-size:.9rem;color:var(--dim)}
+.enter{text-align:center;padding:2.6rem 0}
+.enter .play{min-height:52px;font-size:1.1rem;padding:0 2rem}
+footer{text-align:center;color:var(--dim);font-size:.85rem;padding:2rem 1rem}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--yel)}
+body{text-align:justify}
+</style></head><body>
+<div id="gate"><div class="phone"><div class="alert" id="alert"><div class="from"><b>긴급재난문자</b><span>오전 07:00</span></div>
+<p>[버들군청] 금일 야간 짙은 안개. 민방위 특별<span class="drill">훈련</span><span class="real">실제 상황</span> 중이니 동요하지 마십시오.</p></div>
+<button id="open" type="button">확인</button></div></div>
+<header><a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+<div class="sign">버들군청 재난문자</div>
+<h1>본 <s>훈련</s>은 <em>실제 상황</em>입니다</h1>
+<p class="tag">군대는 30일 뒤에 온다. 그때까진 동네 민방위대뿐.</p>
+<p class="nums">등장인물 20명 · 상태창 수치 5종 · 엔딩 10종 · 동네 재난 코미디</p>
+</header>
+<nav><a href="#world">버들읍</a><a href="#sides">네 무리</a><a href="#places">다니실 곳</a><a href="#people">등장인물</a><a href="#start">시작하는 법</a><a href="#stats">상태창</a><a href="#bond">관계의 변화</a><a href="#do">할 수 있는 일</a><a class="play off" aria-disabled="true">공개 예정</a></nav>
+<main>
+<section id="world"><h2>버들읍</h2>
+<p>산과 저수지 사이의 작은 군, 버들군. 늦가을, 물안개 축제를 스무 날 앞둔 밤이었습니다. 저수지에서 짙은 안개가 내려왔고, 그 안에서 정체 모를 것들이 나와 장터 3통 사람 셋을 끌고 갔습니다. 셋은 새벽 갈대밭에서 얼어붙은 채 발견되었습니다. 다행히 다 살았습니다.</p>
+<p>그런데 군청은 위에 '민방위 특별 훈련'이라고 보고했습니다. 군대의 지원은 '훈련 지원'으로 접수되었고, 처리 기한은 30일입니다.</p>
+<p>당신은 지난달 떠밀려 장터 3통 통장이 되었습니다. 낡은 조례에 남은 한 줄 때문에 오늘부터 3통 민방위 지역대장입니다. 철물점 2층 창고에는 십 년 묵은 노란 민방위 옷 상자와 지워지지 않은 명부가 있고, 동네 어른들이 하나둘 찾아옵니다. 다들 진심이고, 다들 조금씩 서툽니다.</p>
+<div class="sms"><b>[버들군청]</b> 금일 야간 짙은 안개. 민방위 특별훈련 중이니 동요하지 마십시오.<br><small>― 아침마다 오는 문자. 늘 현실과 반 박자 어긋납니다.</small></div></section>
+<section id="sides"><h2>네 무리</h2>
+<p>밖에서 오는 안개보다 안에서 당기는 사람들이 더 바쁩니다. 한쪽을 도우면 다른 쪽이 서운해합니다.</p>
+<table><tr><th>버들군청</th><td>축제와 체면, '훈련'으로 끝내기. 연두 근무복. '훈련 결과 보고서'에 3통의 이름이 필요합니다.</td></tr>
+<tr><th>언론</th><td>주간 버들소식과 한빛케이블. 진짜 이야기와 찍을 얼굴. 3통 대장은 가장 좋은 취재원입니다.</td></tr>
+<tr><th>떠날 사람들</th><td>모두 안전하게 읍 밖으로. 피난 버스 명단과 짐 나를 손.</td></tr>
+<tr><th>남을 사람들</th><td>내 집과 동네를 지킨다. 골목을 막아 줄 손.</td></tr>
+<tr><th>장터 3통 민방위대</th><td>당신과 대원 열. 바랜 노란 옷. 군이 올 때까지 30일을 버팁니다.</td></tr></table></section>
+<section id="places"><h2>다니실 곳</h2><ul class="places">
+<li><b>민방위 본부</b> 버들철물 2층 창고. 철제 선반, 낡은 명부, 3통 골목 지도, 노란 옷 상자.</li>
+<li><b>장터 상가 골목</b> 철물점, 3통 미용실, 둥지 노래연습장, 지하 대피소 입구.</li>
+<li><b>안개 든 골목</b> 밤의 3통. 아홉 골목, 쓰러진 장독, 젖은 발자국, 가로등.</li>
+<li><b>버들저수지 둑</b> 새로 단 재난 경보 사이렌과 축제 현수막.</li>
+<li><b>갈대 낚시터</b> 좌대 열 개와 '괴물 낚시 체험' 팻말, 그 너머 갈대밭.</li>
+<li><b>버들군청 재난안전과</b> 상황판, 재난문자 화면, 축제 포스터.</li>
+<li><b>주간 버들소식 인쇄소 · 버들 햇살 요양원 · 버들방앗간과 경로당 · 버들보건지소 · 버들교회</b> 동네를 이루는 곳들.</li>
+<li><b>통제선</b> 읍 외곽 다리 앞. 노란 테이프와 순찰차. 피난 버스가 떠나는 곳.</li></ul></section>
+<section id="people"><h2>등장인물</h2>
+<p>스무 명. 부군수 남보고와 노인회장 맹팔봉을 뺀 열여덟과 연애할 수 있고, HL, BL, GL 모두 됩니다. 다들 처음엔 볼일로 다가오고, 마음은 함께 겪은 큰일과 저녁밥 자리에서 한 칸씩 움직입니다.</p>
+<div class="fac"><h3>장터 3통 민방위대 · 처음부터 오는 다섯</h3><p class="fdesc">창고에서 꺼낸 바랜 노란 옷. 첫 나흘 안에 저마다 스스로 찾아옵니다.</p><div class="grid"><article class="person"><div class="pname">엄정렬<span class="age">63</span></div><div class="roman">EOM JEONGRYEOL</div><div class="role">자칭 부지역대장. 전 육군 원사, 다림질한 십 년 묵은 제복</div><p class="q">“명령은 따르겠습니다. 다만 제 생각은 다릅니다.”</p></article><article class="person"><div class="pname">석보름<span class="age">38</span></div><div class="roman">SEOK BOREUM</div><div class="role">버들철물 사장. 본부 창고의 주인, 무엇이든 만든다</div><p class="q">“칠 할은 돼요. 나머지 삼 할은 운이에요.”</p></article><article class="person"><div class="pname">구연설<span class="age">55</span></div><div class="roman">GU YEONSEOL</div><div class="role">한빛아파트 2동 동대표. 84가구 연락망을 쥔 마당발</div><p class="q">“그 사람 내가 잘 알지. 전화 한 통이면 돼요.”</p></article><article class="person"><div class="pname">편정직<span class="age">47</span></div><div class="roman">PYEON JEONGJIK</div><div class="role">버들교회 집사. 15인승 봉고를 모는 곰 같은 운전사</div><p class="q">“열넷, 열다섯. 한 분 더 계셨는데요?”</p></article><article class="person"><div class="pname">육하나<span class="age">23</span></div><div class="roman">YUK HANA</div><div class="role">관찰 담당. 지구과학교육과 휴학생, 뭐든 적는다</div><p class="q">“잠깐만요, 적을게요. 자정, 둑 쪽, 큰 거 하나.”</p></article></div></div><div class="fac"><h3>장터 3통 민방위대 · 청하면 오는 다섯</h3><p class="fdesc">제 일옷 그대로. 만난 뒤 당신이 청하면 대원이 됩니다.</p><div class="grid"><article class="person"><div class="pname">현이안<span class="age">30</span></div><div class="roman">HYEON IAN</div><div class="role">버들보건지소 공중보건의. 소집해제 석 달 전</div><p class="q">“괜찮아요, 안 죽어요.”</p></article><article class="person"><div class="pname">주소희<span class="age">34</span></div><div class="roman">JU SOHUI</div><div class="role">버들우체국 집배원. 3통 84가구의 길을 다 안다</div><p class="q">“17번지 할머니 아직 안 나가셨어요.”</p></article><article class="person"><div class="pname">곽대풍<span class="age">33</span></div><div class="roman">GWAK DAEPUNG</div><div class="role">비닐하우스 농부. 트랙터 한 대와 큰 힘</div><p class="q">“그류. 근디 불은 켜 놓고 가유.”</p></article><article class="person"><div class="pname">탁소리<span class="age">44</span></div><div class="roman">TAK SORI</div><div class="role">둥지 노래연습장 사장. 전 공연장 음향 감독</div><p class="q">“볼륨 좀 줄여요.”</p></article><article class="person"><div class="pname">선예린<span class="age">24</span></div><div class="roman">SEON YERIN</div><div class="role">휴가 나온 통신 하사. 복귀일은 7일째</div><p class="q">“원사님, 경례 좀… 아, 아닙니다!”</p></article></div></div><div class="fac gun"><h3>버들군청</h3><p class="fdesc">새로 맞춘 연두 근무복. 축제와 체면, 그리고 '훈련'.</p><div class="grid"><article class="person"><div class="pname">단세라<span class="age">29</span></div><div class="roman">DAN SERA</div><div class="role">재난안전과 주무관. 재난문자를 쓰는 사람</div><p class="q">“검토해 볼게요.”</p></article><article class="person"><div class="pname">남보고<span class="age">58</span></div><div class="roman">NAM BOGO</div><div class="role">부군수, 군수 권한대행. 물안개 축제 추진위원장</div><p class="q">“상황 통제 중임. 통장님 협조 바람.”</p></article></div></div><div class="fac press"><h3>언론</h3><p class="fdesc">진짜 이야기와 찍을 얼굴을 찾는 두 사람.</p><div class="grid"><article class="person"><div class="pname">판인숙<span class="age">52</span></div><div class="roman">PAN INSUK</div><div class="role">주간 버들소식 발행인. 혼자 스물다섯 해</div><p class="q">“통장, 오늘 첫 작전을 마쳤다고 한다. 소감은?”</p></article><article class="person"><div class="pname">태한결<span class="age">31</span></div><div class="roman">TAE HANGYEOL</div><div class="role">한빛케이블 기자. 혼자 취재하고 찍는다</div><p class="q">“지붕 높이예요. 근데 데스크는 훈련 장면이래요.”</p></article></div></div><div class="fac leave"><h3>떠날 사람들</h3><p class="fdesc">모두 안전하게 읍 밖으로. 피난 버스 명단과 짐 나를 손이 필요합니다.</p><div class="grid"><article class="person"><div class="pname">목영란<span class="age">46</span></div><div class="roman">MOK YEONGRAN</div><div class="role">버들 햇살 요양원 원장. 어르신 스물넷</div><p class="q">“어르신들 먼저요. 회의는 그다음에.”</p></article><article class="person"><div class="pname">류이사<span class="age">28</span></div><div class="roman">RYU ISA</div><div class="role">버들 로스터리 사장. 귀촌 두 해, 짐은 이미 쌌다</div><p class="q">“저 진짜 내일 가요. 진짜로요.”</p></article></div></div><div class="fac stay"><h3>남을 사람들</h3><p class="fdesc">내 집과 동네는 내가 지킨다. 골목을 막아 줄 손이 필요합니다.</p><div class="grid"><article class="person"><div class="pname">맹팔봉<span class="age">74</span></div><div class="roman">MAENG PALBONG</div><div class="role">버들방앗간 주인, 노인회장. 방앗간 쉰 해</div><p class="q">“됐다 마, 안 간다.”</p></article><article class="person"><div class="pname">어수지<span class="age">41</span></div><div class="roman">EO SUJI</div><div class="role">갈대 낚시터 사장. 좌대 열 개</div><p class="q">“기다려. 입질 온다.”</p></article></div></div><div class="fac town"><h3>버들 사람들</h3><p class="fdesc">어느 편도 아닌 이웃.</p><div class="grid"><article class="person"><div class="pname">진우겸<span class="age">27</span></div><div class="roman">JIN WOOGYEOM</div><div class="role">버들파출소 순경. 통제선 담당, 동네가 아직 애로 본다</div><p class="q">“규정입니다. …아 이모, 저 근무 중이라니까요.”</p></article><article class="person"><div class="pname">모영자<span class="age">56</span></div><div class="roman">MO YEONGJA</div><div class="role">3통 미용실 원장, 열두 해 통장을 한 전 통장</div><p class="q">“아유, 내가 통장 할 때는 반상회 한 번이면 끝났어.”</p></article></div></div>
+</section>
+<section id="start"><h2>시작하는 법</h2>
+<p>프롤로그 끝에 군청에 낼 지역대장 등록 카드가 나옵니다. 한 번에 채워 보내면 그 내용이 당신의 캐릭터가 됩니다. 이름은 대화 프로필의 이름을 씁니다. 당신은 능력자도 군인도 아닌 동네 통장입니다.</p>
+<div class="form">장터 3통 민방위 지역대장 등록 카드
+나이 / 성별 (이름은 프로필대로):
+이전 일:
+가진 것 (물건 몇 가지):
+기술:
+통장이 된 까닭:</div>
+<p>대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요. 모델은 울트라챗 1.0, 최대 출력량 3배를 권장합니다. 답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요. 채팅방 메뉴에서 유저 사칭 방지를 켜 주세요. 엔딩은 100턴쯤부터 열립니다.</p></section>
+<section id="stats"><h2>상태창의 숫자</h2>
+<table><tr><th>물자</th><td>상자 수. 작전마다 배터리, 모래주머니, 밧줄, 담요가 나갑니다. 0이면 맨손입니다.</td></tr>
+<tr><th>군청 · 언론</th><td>군청과 언론이 당신을 얼마나 믿는지. '훈련'에 맞추면 군청이, 진짜를 말하면 언론이 좋아합니다.</td></tr>
+<tr><th>떠날파 · 남을파</th><td>떠나려는 주민과 남으려는 주민이 당신을 얼마나 믿는지.</td></tr>
+<tr><th>남은 집</th><td>3통 84가구 가운데 아직 남은 집. 피난 버스가 떠날 때마다 줄어듭니다.</td></tr>
+<tr><th>안개</th><td>아홉 골목 가운데 안개가 든 골목. 작전 없이 보낸 밤마다 한 골목씩 내려옵니다.</td></tr></table>
+<h3>대원의 세 가지</h3>
+<p>[대원] 줄에는 숫자 대신 단계가 적힙니다. 다치면 사흘 쉬고, 사기가 바닥을 넘기면 그만둡니다. 고집이 억센 대원은 명령 대신 제 방식대로 하는데, 그게 특기와 맞으면 뜻밖에 잘 됩니다.</p>
+<table><tr><th>몸</th><td>멀쩡 → 욱신 → 다침 → 입원</td></tr><tr><th>사기</th><td>들뜸 → 보통 → 처짐 → 바닥</td></tr><tr><th>고집</th><td>순함 → 보통 → 억셈</td></tr></table></section>
+<section id="bond"><h2>관계의 변화</h2>
+<p>[인연] 줄의 이모지는 인물이 당신을 어떻게 생각하는지 나타냅니다. 처음엔 저마다 다른 칸에서 시작해, 큰일을 함께 겪을 때 한 칸씩 달라집니다. 연모와 사랑은 연애할 수 있는 열여덟에게만 열리고, 그 밖의 두 사람은 신뢰까지입니다.</p>
+<ul class="ladder"><li><span class="em">😡</span><span class="lb">적대</span></li><li><span class="em">😒</span><span class="lb">냉담</span></li><li><span class="em">🔒</span><span class="lb">경계</span></li><li><span class="em">🤔</span><span class="lb">탐색</span></li><li><span class="em">😐</span><span class="lb">중립</span></li><li><span class="em">🙂</span><span class="lb">호감</span></li><li><span class="em">🤝</span><span class="lb">신뢰</span></li><li><span class="em">😳</span><span class="lb">연모</span></li><li><span class="em">🥰</span><span class="lb">사랑</span></li></ul>
+<p class="key">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다.</p></section>
+<section id="do"><h2>할 수 있는 일</h2>
+<ul><li>낮에는 본부를 꾸립니다. 대원을 쉬게 하고, 장비를 만들고, 그것의 습성을 알아내고, 물자를 구하고, 사람을 모읍니다.</li>
+<li>자정에 사이렌이 울리면 작전조(대장 포함 다섯)를 골라 안개 속으로 나갑니다. 구조, 정찰, 유인, 막기, 호송.</li>
+<li>군청의 '훈련'에 맞출지, '실제 상황'이라고 말할지 정합니다.</li>
+<li>떠날 사람들을 버스에 태울 수도, 남을 사람들과 골목을 지킬 수도, 둘을 한자리에 앉힐 수도 있습니다.</li>
+<li>그만둔 대원도 버들에 남습니다. 찾아가 붙잡을 수 있습니다.</li></ul>
+<div class="enter"><a class="play off" aria-disabled="true">공개 예정</a></div></section>
+</main>
+<footer><p>[버들군청] 오늘도 수고하셨습니다. 본 문자는 훈련용입니다.</p>
+<p>지어낸 이야기입니다. 실제 지역, 기관, 사건, 인물과는 관계없습니다. 등장인물은 전원 성인입니다.</p>
+<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p></footer>
+<script>
+(function(){var a=document.getElementById('alert'),g=document.getElementById('gate');
+document.getElementById('open').addEventListener('click',function(){a.classList.add('done');setTimeout(function(){g.classList.add('gone');},1900);});})();
+</script>
+</body></html>
