@@ -16,8 +16,8 @@ a{color:var(--yel)}
 .alert p{margin:0;font-size:1rem;line-height:1.6}
 .drill{position:relative;display:inline-block}
 .drill::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s}
-.real{display:inline-block;width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:var(--red);font-family:"Nanum Pen Script","Gaegu",cursive,sans-serif;font-size:1.35rem;line-height:1;transition:width .7s .5s}
-.done .drill::after{transform:scaleX(1)}.done .real{width:4.6rem}
+.real{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:var(--red);font-family:"Nanum Pen Script","Gaegu",cursive,sans-serif;font-size:1.35rem;line-height:1.1;transition:max-width .7s .5s}
+.done .drill::after{transform:scaleX(1)}.done .real{max-width:8em;margin-left:.25rem}
 #open{display:block;margin:1rem auto 0;min-height:44px;padding:0 2.2rem;border:1px solid var(--yel);border-radius:6px;background:transparent;color:var(--yel);font:inherit;font-size:1rem;cursor:pointer}
 #open:hover,#open:focus-visible{background:var(--yel);color:var(--bg)}
 header{position:relative;padding:3.8rem 1rem 2rem;text-align:center}
